@@ -62,7 +62,7 @@ figcaption p{font-size:18px;line-height:1.65;letter-spacing:0;margin:0 0 16px}
 .presenter-role{font-weight:500}
 .final-cta{padding:90px 0}
 .final-cta h2{max-width:950px}
-.final-cta>div>p:not(.eyebrow):not(.contact-note){font-size:22px}
+.final-cta>div>p:not(.eyebrow):not(.contact-note):not(.pricing-note){font-size:22px}
 .button-light{background:var(--white);color:var(--black);border-color:var(--white);max-width:560px;margin-top:34px}
 .button-light:hover{background:var(--black);color:var(--white)}
 .contact-note{font-size:15px;margin:24px 0 0;overflow-wrap:anywhere}
@@ -135,3 +135,15 @@ footer{background:var(--pale);padding:32px 0;font-size:14px}
  .testimonial blockquote p{font-size:17px}
  .testimonial figcaption{margin-top:24px}
 }
+
+.event-pricing{margin-top:30px}
+.full-price{font-size:18px;margin:0 0 22px}
+.price-label{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 10px}
+.early-price{font-family:'League Spartan',sans-serif;font-weight:700;font-size:48px;line-height:1.1;margin:0 0 12px}
+.early-price span{font-family:'Work Sans',sans-serif;font-size:18px;font-weight:400;white-space:nowrap}
+.price-saving{font-size:16px;margin:0 0 26px}
+.purchase-button{width:100%;background:var(--white);color:var(--black);border:1px solid var(--white);font-family:'Work Sans',sans-serif}
+.purchase-button:disabled{opacity:1;cursor:not-allowed}
+.purchase-note{font-size:14px;margin:12px 0 0}
+.pricing-note{font-size:14px;margin:32px 0 0;max-width:750px}
+@media(max-width:760px){.early-price{font-size:44px}}
