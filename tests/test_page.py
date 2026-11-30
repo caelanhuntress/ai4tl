@@ -1,0 +1,86 @@
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit, unquote
+
+ROOT = Path(__file__).resolve().parents[1]
+
+class Document(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = []
+        self.links = []
+        self.images = []
+        self.headings = []
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if "id" in attrs:
+            self.ids.append(attrs["id"])
+        if tag == "a":
+            self.links.append(attrs.get("href", ""))
+        if tag == "img":
+            self.images.append(attrs)
+        if tag == "h1":
+            self.headings.append(tag)
+
+class SalesPageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.html = (ROOT / "index.html").read_text()
+        cls.doc = Document()
+        cls.doc.feed(cls.html)
+
+    def test_landmarks_and_single_heading(self):
+        self.assertEqual(len(self.doc.headings), 1)
+        self.assertIn('<html lang="en-AU">', self.html)
+        self.assertIn('<main id="main" tabindex="-1">', self.html)
+        self.assertIn('name="viewport"', self.html)
+        self.assertEqual(len(self.doc.ids), len(set(self.doc.ids)))
+
+    def test_links_resolve_and_no_placeholder_links(self):
+        for link in self.doc.links:
+            self.assertTrue(link)
+            self.assertNotEqual(link, "#")
+            if link.startswith("#"):
+                self.assertIn(link[1:], self.doc.ids)
+            else:
+                self.assertIn(urlsplit(link).scheme, ("https", "mailto"))
+
+    def test_local_images_exist_and_have_alt(self):
+        for image in self.doc.images:
+            self.assertTrue(image.get("alt"))
+            self.assertTrue((ROOT / image["src"]).is_file())
+
+    def test_all_day_outcomes(self):
+        self.assertEqual(self.html.count("<li>"), 12)
+        for phrase in (
+            "Develop your AI capabilities and confidence.",
+            "Create dedicated AI workspaces for your intellectual property.",
+            "Capture your authentic writing style with a Voiceprint.",
+            "Build a Company Brain that compounds your knowledge.",
+            "Create high-quality content without AI slop.",
+            "Make your intellectual context portable across AI platforms.",
+            "Build a Mission Control dashboard for your practice.",
+            "Organise your intellectual property with Pink Sheets and Time Capsules.",
+            "Create reusable visual branding instructions.",
+            "Configure AI agents to support your workflows.",
+            "Establish secure systems for AI delegation.",
+            "Explore AI-powered practice management with Practice-in-a-Box 2.0.",
+        ):
+            self.assertIn(phrase, self.html)
+
+    def test_enquiry_is_honest_and_non_submitting(self):
+        self.assertIn("mailto:support@jane-anderson.com.au?subject=", self.html)
+        self.assertNotIn("<form", self.html)
+        self.assertNotIn("<script", self.html)
+        self.assertNotIn("Buy now", self.html)
+        self.assertIn('content="noindex, nofollow"', self.html)
+
+    def test_self_hosted_styles_and_fonts(self):
+        css = (ROOT / "styles.css").read_text()
+        self.assertNotIn("@import", css)
+        for name in ("inter-latin.woff", "work-sans-latin.woff"):
+            self.assertTrue((ROOT / "assets" / name).is_file())
+
+if __name__ == "__main__":
+    unittest.main()

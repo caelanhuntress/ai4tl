@@ -1,3 +1,53 @@
 # AI for Thought Leaders
 
-Standalone sales page for ai4thoughtleaders.com. Implementation is reviewed through pull requests before publication.
+Standalone static sales page for **ai4thoughtleaders.com**.
+
+## Run
+
+No installation, build, services, keys or environment variables are required.
+
+```sh
+python3 -m http.server 8000
+# Open http://localhost:8000
+python3 -m unittest discover -s tests -v
+```
+
+`index.html` contains the copy and semantic structure. `styles.css` contains the
+responsive layout and brand tokens. All images and fonts are local in `assets/`.
+There are no trackers, JavaScript dependencies or form submissions.
+
+## Content and design sources
+
+- Copy: Caelan's `AI4TL-1126-salespage.rtf`, supplied 30 November 2026. All supplied
+  sentences and both six-item day lists are retained. Line breaks are visual only.
+- Design: https://jane-anderson.com.au/piab-2, inspected 30 November 2026.
+  Black masthead, generous white hero, Inter and Work Sans typography, full-width
+  alternating monochrome sections, square two-column CTAs and editorial grids.
+- Jane's logo is the current Strategic Communication Expert lockup from the live reference. Presenter portraits
+  are the exact Jane and Caelan images from the reference page. No PIAB client
+  testimonials have been reused as workshop testimonials.
+- Font files: Inter and Work Sans, SIL Open Font License, from the supplied brand
+  asset library. See `assets/README.md` for source details.
+
+## Review status and publishing
+
+This is a review draft, not a live deployment. Search indexing is intentionally
+disabled by the robots meta tag. No Pages workflow, DNS changes, CNAME file or
+checkout has been configured. Do not expose the private repository through Pages
+until the page and publication are approved.
+
+The primary CTA scrolls to the enquiry section. The final CTA opens an email
+draft to the Support address shown on the reference page. It is not a registration
+form or payment link. No messages are sent by the site.
+
+Dates, venue details, pricing, discounts, registration and payment URLs are not in
+the attached manuscript and have not been added. Confirm them before introducing
+ticket sales. The supplied manuscript takes priority over earlier meeting notes
+where the curriculum differs.
+
+After approval, configure GitHub Pages for the repository and set its custom
+domain to `ai4thoughtleaders.com`; configure DNS at the domain provider using
+GitHub's current instructions. Confirm HTTPS and both apex/www behaviour before
+redirecting any old sales URL. Remove `noindex, nofollow` only for an approved
+public launch. GitHub plan eligibility for publishing a private repo has not been
+verified.
