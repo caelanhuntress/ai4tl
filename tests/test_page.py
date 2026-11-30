@@ -104,5 +104,16 @@ class SalesPageTests(unittest.TestCase):
         for day in ('one', 'two'):
             self.assertIn(f'assets/day-{day}.webp', self.html)
 
+
+    def test_testimonials_use_supplied_quotes_and_headshots(self):
+        self.assertIn('id="testimonials"', self.html)
+        self.assertEqual(self.html.count('<blockquote>'), 3)
+        quotes = [{'name': 'Keith Abraham', 'role': 'Professional Speaker', 'slug': 'keith-abraham', 'quote': 'I’ve been a professional speaker for 30 years, always looking for ways to work smarter, not harder. One day in Caelan’s AI program was transformational for my business. I walked away with hands-on skills, tools, and techniques that opened up infinite possibilities for me and my clients. If you’ve ever thought about doing an AI program, this is the one to do.'}, {'name': 'Sue Anderson', 'role': 'High Performance Coach', 'slug': 'sue-anderson', 'quote': 'Absolutely exceeded my expectations, mainly because I just felt safe in the room to ask the question. I can tell you, my creative brain is just exploding. So I do highly recommend it.'}, {'name': 'Jessica Schubert', 'role': 'Executive Coach', 'slug': 'jessica-schubert', 'quote': 'This workshop is specifically for thought leaders, and not for any other type of business in the world. You really understand what we need, for implementing AI in a practice.'}]
+        for quote in quotes:
+            self.assertIn(quote["quote"], self.html)
+            self.assertIn(quote["name"], self.html)
+            self.assertIn(quote["role"], self.html)
+            self.assertTrue((ROOT / ("assets/" + quote["slug"] + ".webp")).is_file())
+
 if __name__ == "__main__":
     unittest.main()

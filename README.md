@@ -49,3 +49,7 @@ GitHub's current instructions. Confirm HTTPS and both apex/www behaviour before
 redirecting any old sales URL. Remove `noindex, nofollow` only for an approved
 public launch. GitHub plan eligibility for publishing a private repo has not been
 verified.
+
+## Testimonials
+
+Three testimonials supplied by Caelan are included without copy edits (Sue's line break normalised). Keith Abraham and Sue Anderson headshots come from the existing PIAB page; Jessica Schubert's comes from her official Intact Teams About Us page. Exact image source URLs are recorded in `assets/README.md`.
