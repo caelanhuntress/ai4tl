@@ -1,1 +1,6 @@
-Brand assets used unchanged. Jane logo: current Strategic Communication Expert white lockup from the live reference. Logo and portraits: exact files from https://jane-anderson.com.au/piab-2 (30 November 2026). Inter and Work Sans: SIL Open Font License 1.1; https://github.com/rsms/inter and https://github.com/weiweihuanghuang/Work-Sans. Downloaded font subsets supplied in workspace brand library. See Inter-OFL.txt and Work-Sans-OFL.txt.\n
+Asset sources (30 November 2026):
+- piab-logo.png: Caelan's supplied image.png, used unchanged on white.
+- jane-talking.webp: supplied jane-talking-1.jpg, resized to 1800px wide and encoded as WebP.
+- day-one.webp / day-two.webp: supplied ai4tl-1.png / ai4tl-2.png, encoded as WebP with original framing.
+- caelan-huntress.jpg: exact Caelan portrait from https://jane-anderson.com.au/piab-2.
+- Inter / Work Sans: supplied brand font library, SIL Open Font License 1.1 (licences included).

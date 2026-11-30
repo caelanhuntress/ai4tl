@@ -82,5 +82,18 @@ class SalesPageTests(unittest.TestCase):
         for name in ("inter-latin.woff", "work-sans-latin.woff"):
             self.assertTrue((ROOT / "assets" / name).is_file())
 
+
+    def test_requested_header_and_presenter_updates(self):
+        self.assertIn('src="assets/piab-logo.png"', self.html)
+        self.assertNotIn('jane-anderson-logo', self.html)
+        header = self.html.split('<header')[1].split('</header>')[0]
+        self.assertNotIn('<nav', header)
+        self.assertIn('assets/jane-talking.webp', self.html)
+        self.assertIn('Creator of Practice in a Box', self.html)
+        self.assertIn('She leads your practice setup sessions.', self.html)
+        self.assertIn('He leads your AI coaching session.', self.html)
+        for day in ('one', 'two'):
+            self.assertIn(f'assets/day-{day}.webp', self.html)
+
 if __name__ == "__main__":
     unittest.main()

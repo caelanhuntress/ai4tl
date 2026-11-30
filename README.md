@@ -21,10 +21,12 @@ There are no trackers, JavaScript dependencies or form submissions.
 - Copy: Caelan's `AI4TL-1126-salespage.rtf`, supplied 30 November 2026. All supplied
   sentences and both six-item day lists are retained. Line breaks are visual only.
 - Design: https://jane-anderson.com.au/piab-2, inspected 30 November 2026.
-  Black masthead, generous white hero, Inter and Work Sans typography, full-width
+  Generous white hero, Inter and Work Sans typography, full-width
   alternating monochrome sections, square two-column CTAs and editorial grids.
-- Jane's logo is the current Strategic Communication Expert lockup from the live reference. Presenter portraits
-  are the exact Jane and Caelan images from the reference page. No PIAB client
+- Header: Caelan's supplied PIAB logo on white, without Jane's masthead or top navigation.
+  Jane's photo and the two day-header illustrations are supplied Slack attachments,
+  resized/encoded as WebP without content edits. Caelan's photo remains from the reference page.
+  Both individual presenter bios are copied verbatim from the live reference (30 November 2026). No PIAB client
   testimonials have been reused as workshop testimonials.
 - Font files: Inter and Work Sans, SIL Open Font License, from the supplied brand
   asset library. See `assets/README.md` for source details.
