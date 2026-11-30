@@ -55,7 +55,7 @@ h2{font-size:clamp(30px,3.2vw,42px);margin:0 0 24px}
 .presenters h2{margin-bottom:40px}
 .portrait-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px}
 figure{margin:0}
-.portrait-grid img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 35%;background:var(--pale)}
+.portrait-grid > figure > img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 35%;background:var(--pale)}
 figcaption{margin-top:24px}
 figcaption h3{font-size:28px;margin:0 0 14px}
 figcaption p{font-size:18px;line-height:1.65;letter-spacing:0;margin:0 0 16px}
@@ -90,7 +90,7 @@ footer{background:var(--pale);padding:32px 0;font-size:14px}
  .outcomes{grid-template-columns:1fr;margin-bottom:30px}
  .outcomes li{padding-top:18px;padding-bottom:18px}.outcomes li:before{top:18px}
  .takeaway{font-size:18px;padding-left:18px}
- .portrait-grid{grid-template-columns:1fr;gap:36px}.portrait-grid img{aspect-ratio:3/2}
+ .portrait-grid{grid-template-columns:1fr;gap:36px}.portrait-grid > figure > img{aspect-ratio:3/2}
  .day-art{margin-bottom:30px}
  figcaption h3{font-size:26px}figcaption p{font-size:17px}
  .final-cta h2 br{display:none}
@@ -114,10 +114,10 @@ footer{background:var(--pale);padding:32px 0;font-size:14px}
  .event h4{font-size:30px}
 }
 
-.testimonials{padding:88px 0;background:var(--white);border-bottom:1px solid var(--line)}
+.testimonials{padding:88px 0;background:var(--black);color:var(--white)}
 .testimonials h2{margin-bottom:40px}
 .testimonial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
-.testimonial{display:flex;flex-direction:column;border-top:1px solid var(--line);padding-top:28px;min-width:0}
+.testimonial{display:flex;flex-direction:column;background:var(--white);color:var(--black);padding:28px;min-width:0}
 .testimonial blockquote{margin:0;flex:1}
 .testimonial blockquote p{font-size:18px;line-height:1.7;margin:0}
 .testimonial figcaption{display:flex;align-items:center;gap:16px;margin-top:30px}
@@ -147,3 +147,13 @@ footer{background:var(--pale);padding:32px 0;font-size:14px}
 .purchase-note{font-size:14px;margin:12px 0 0}
 .pricing-note{font-size:14px;margin:32px 0 0;max-width:750px}
 @media(max-width:760px){.early-price{font-size:44px}}
+
+.presenter-brand{height:110px;display:flex;align-items:center;margin-bottom:24px}
+.presenter-brand .presenter-logo{width:auto;height:auto;max-height:84px;object-fit:contain;object-position:left center;background:transparent}
+.presenter-brand .jane-logo{max-width:min(100%,380px)}
+.presenter-brand .academy-logo{max-width:min(100%,270px)}
+@media(max-width:1000px) and (min-width:761px){
+ .testimonial-grid{grid-template-columns:1fr;gap:28px}
+ .testimonial figcaption{flex-direction:row;align-items:center}
+}
+@media(max-width:760px){.presenter-brand{height:90px;margin-bottom:20px}.presenter-brand .presenter-logo{max-height:76px}}

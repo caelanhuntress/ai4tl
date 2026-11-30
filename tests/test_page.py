@@ -94,8 +94,8 @@ class SalesPageTests(unittest.TestCase):
 
     def test_requested_header_and_presenter_updates(self):
         self.assertIn('src="assets/piab-logo.png"', self.html)
-        self.assertNotIn('jane-anderson-logo', self.html)
         header = self.html.split('<header')[1].split('</header>')[0]
+        self.assertNotIn('jane-anderson-logo', header)
         self.assertNotIn('<nav', header)
         self.assertIn('assets/jane-talking.webp', self.html)
         self.assertIn('Creator of Practice in a Box', self.html)
@@ -124,6 +124,18 @@ class SalesPageTests(unittest.TestCase):
         self.assertIn("Early-bird closing dates to be confirmed.", self.html)
         self.assertEqual(self.html.count('type="button" disabled'), 2)
         self.assertEqual(self.html.count('Purchase link coming soon.'), 2)
+
+
+    def test_presenter_logos_are_in_the_correct_columns(self):
+        presenters = self.html.split('id="presenters"')[1].split('</section>')[0]
+        jane, caelan = presenters.split('</figure>')[:2]
+        self.assertIn('jane-anderson-logo-black.png', jane)
+        self.assertNotIn('ai-coaching-academy-logo.png', jane)
+        self.assertIn('ai-coaching-academy-logo.png', caelan)
+        self.assertNotIn('jane-anderson-logo-black.png', caelan)
+        css = (ROOT / "styles.css").read_text()
+        self.assertIn(".testimonials{padding:88px 0;background:var(--black);color:var(--white)}", css)
+        self.assertIn("background:var(--white);color:var(--black);padding:28px", css)
 
 if __name__ == "__main__":
     unittest.main()

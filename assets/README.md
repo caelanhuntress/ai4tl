@@ -14,3 +14,5 @@ Testimonial headshots (30 November 2026):
 Keith and Sue sources: the existing PIAB page. Jessica source: Intact Teams official About Us page. Testimonials supplied verbatim by Caelan in Slack, 30 November 2026; Sue's line break is normalised to a space. No testimonial claims were independently added.
 
 Keith Abraham image is cropped to head and shoulders for its small circular headshot slot.
+
+Presenter logos: Jane's black horizontal logo is the approved Jane Anderson icon-and-name brand asset (JA_Logo_Horizontal_Black.png), used unchanged. AI Coaching Academy logo is Caelan's aica-logo-transp.png Slack attachment. Both used unchanged in their respective presenter columns, 30 November 2026.
