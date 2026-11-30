@@ -139,5 +139,34 @@ class SalesPageTests(unittest.TestCase):
         self.assertIn(".testimonials{padding:88px 0;background:var(--black);color:var(--white)}", css)
         self.assertIn("background:var(--white);color:var(--black);padding:28px", css)
 
+
+    def test_presenter_logos_follow_bio_text(self):
+        presenters = self.html.split('id="presenters"')[1].split('</section>')[0]
+        for column, logo in zip(presenters.split('</figure>')[:2],
+                                ('jane-anderson-logo-black.png', 'ai-coaching-academy-logo.png')):
+            caption = column.split('<figcaption>')[1].split('</figcaption>')[0]
+            self.assertIn(logo, caption)
+            self.assertGreater(caption.index('class="presenter-brand"'), caption.rindex('</p>'))
+            self.assertNotIn('presenter-brand', column.split('<figcaption>')[0])
+
+    def test_external_footer_links_open_safely_in_new_tabs(self):
+        class FooterLinks(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.links = []
+            def handle_starttag(self, tag, attrs):
+                if tag == 'a':
+                    self.links.append(dict(attrs))
+        footer = FooterLinks()
+        footer.feed(self.html.split('<footer>')[1].split('</footer>')[0])
+        self.assertEqual(len(footer.links), 3)
+        for link in footer.links:
+            if link['href'].startswith('https://'):
+                self.assertEqual(link.get('target'), '_blank')
+                self.assertTrue({'noopener', 'noreferrer'} <= set(link.get('rel', '').split()))
+            else:
+                self.assertEqual(link['href'], '#main')
+                self.assertNotIn('target', link)
+
 if __name__ == "__main__":
     unittest.main()

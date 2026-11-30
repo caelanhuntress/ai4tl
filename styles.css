@@ -147,7 +147,7 @@ footer{background:var(--pale);padding:32px 0;font-size:14px}
 .pricing-note{font-size:14px;margin:32px 0 0;max-width:750px}
 @media(max-width:760px){.early-price{font-size:44px}}
 
-.presenter-brand{height:110px;display:flex;align-items:center;margin-bottom:24px}
+.presenter-brand{min-height:90px;display:flex;align-items:center;margin-top:24px}
 .presenter-brand .presenter-logo{width:auto;height:auto;max-height:84px;object-fit:contain;object-position:left center;background:transparent}
 .presenter-brand .jane-logo{max-width:min(100%,380px)}
 .presenter-brand .academy-logo{max-width:min(100%,270px)}
@@ -155,6 +155,6 @@ footer{background:var(--pale);padding:32px 0;font-size:14px}
  .testimonial-grid{grid-template-columns:1fr;gap:28px}
  .testimonial figcaption{flex-direction:row;align-items:center}
 }
-@media(max-width:760px){.presenter-brand{height:90px;margin-bottom:20px}.presenter-brand .presenter-logo{max-height:76px}}
+@media(max-width:760px){.presenter-brand{min-height:76px;margin-top:20px}.presenter-brand .presenter-logo{max-height:76px}}
 
 .event-pricing{margin-bottom:26px}
