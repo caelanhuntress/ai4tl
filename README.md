@@ -38,9 +38,9 @@ disabled by the robots meta tag. No Pages workflow, DNS changes, CNAME file or
 checkout has been configured. Do not expose the private repository through Pages
 until the page and publication are approved.
 
-The primary CTA scrolls to the two date/location columns. There is no enquiry button, registration form or active checkout. Each event column shows the $4,000 + GST full price and $3,000 + GST early-bird price, a $1,000 before-GST (25%) saving, and a disabled placeholder purchase button. Sydney is listed for 22 and 23 May 2027; Gold Coast or Brisbane for 28 and 29 August 2027. Both venues and the August city remain unconfirmed, as in the shared Granola meeting notes.
+The primary CTA scrolls to the two date/location columns. There is no enquiry button, registration form or active checkout. Each event column shows the $4,000 + GST full price and $3,000 + GST early-bird price and a disabled placeholder purchase button. Sydney is listed for 22 and 23 May 2027; Gold Coast or Brisbane for 28 and 29 August 2027. Both venues and the August city remain unconfirmed, as in the shared Granola meeting notes.
 
-Dates and locations were added from the shared Granola notes at Caelan's request. The notes do not explicitly repeat the event year; 2027 follows from their upcoming-year context. Venue details, early-bird deadlines, registration and payment URLs are unconfirmed. Prices and the early-bird saving were added from the same Granola notes at Caelan's request. Confirm them before introducing ticket sales. The supplied manuscript takes priority over earlier meeting notes
+Dates and locations were added from the shared Granola notes at Caelan's request. The notes do not explicitly repeat the event year; 2027 follows from their upcoming-year context. Venue details, registration and payment URLs are unconfirmed. Caelan specified early-bird deadlines of 1 April 2027 for Sydney and 1 July 2027 for the August event. Full and early-bird prices were added from the same Granola notes at Caelan's request. Confirm them before introducing ticket sales. The supplied manuscript takes priority over earlier meeting notes
 where the curriculum differs.
 
 After approval, configure GitHub Pages for the repository and set its custom

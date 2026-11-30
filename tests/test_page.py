@@ -119,9 +119,11 @@ class SalesPageTests(unittest.TestCase):
     def test_pricing_and_safe_placeholder_purchase_buttons(self):
         self.assertEqual(self.html.count('Full price: $4,000'), 2)
         self.assertEqual(self.html.count('class="early-price">$3,000'), 2)
-        self.assertEqual(self.html.count('Save $1,000 before GST (25%).'), 2)
+        self.assertNotIn('Save $1,000 before GST (25%).', self.html)
         self.assertIn("All prices in AUD, excluding GST.", self.html)
-        self.assertIn("Early-bird closing dates to be confirmed.", self.html)
+        self.assertIn("Early bird - through 1 April 2027", self.html)
+        self.assertIn("Early bird - Through 1 July 2027", self.html)
+        self.assertNotIn("Early-bird closing dates to be confirmed.", self.html)
         self.assertEqual(self.html.count('type="button" disabled'), 2)
         self.assertEqual(self.html.count('Purchase link coming soon.'), 2)
 
