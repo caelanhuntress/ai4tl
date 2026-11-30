@@ -69,16 +69,25 @@ class SalesPageTests(unittest.TestCase):
         ):
             self.assertIn(phrase, self.html)
 
-    def test_enquiry_is_honest_and_non_submitting(self):
-        self.assertIn("mailto:support@jane-anderson.com.au?subject=", self.html)
-        self.assertNotIn("<form", self.html)
-        self.assertNotIn("<script", self.html)
-        self.assertNotIn("Buy now", self.html)
+    def test_event_dates_replace_bottom_enquiry(self):
+        self.assertIn('id="dates"', self.html)
+        self.assertIn('2027-05-22', self.html)
+        self.assertIn('2027-05-23', self.html)
+        self.assertIn('2027-08-28', self.html)
+        self.assertIn('2027-08-29', self.html)
+        self.assertIn('Gold Coast or Brisbane', self.html)
+        self.assertIn('City and venue to be confirmed.', self.html)
+        self.assertNotIn('mailto:', self.html)
+        self.assertNotIn('<form', self.html)
+        self.assertNotIn('<script', self.html)
         self.assertIn('content="noindex, nofollow"', self.html)
 
     def test_self_hosted_styles_and_fonts(self):
         css = (ROOT / "styles.css").read_text()
         self.assertNotIn("@import", css)
+        self.assertIn("font-family:'League Spartan'", css)
+        self.assertTrue((ROOT / "assets/league-spartan-bold.woff2").is_file())
+        self.assertIn("grid-template-columns:1fr 1fr", css)
         for name in ("inter-latin.woff", "work-sans-latin.woff"):
             self.assertTrue((ROOT / "assets" / name).is_file())
 

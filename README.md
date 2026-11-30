@@ -21,7 +21,7 @@ There are no trackers, JavaScript dependencies or form submissions.
 - Copy: Caelan's `AI4TL-1126-salespage.rtf`, supplied 30 November 2026. All supplied
   sentences and both six-item day lists are retained. Line breaks are visual only.
 - Design: https://jane-anderson.com.au/piab-2, inspected 30 November 2026.
-  Generous white hero, Inter and Work Sans typography, full-width
+  Generous white hero, League Spartan Bold headings and Work Sans body typography, full-width
   alternating monochrome sections, square two-column CTAs and editorial grids.
 - Header: Caelan's supplied PIAB logo on white, without Jane's masthead or top navigation.
   Jane's photo and the two day-header illustrations are supplied Slack attachments,
@@ -38,13 +38,9 @@ disabled by the robots meta tag. No Pages workflow, DNS changes, CNAME file or
 checkout has been configured. Do not expose the private repository through Pages
 until the page and publication are approved.
 
-The primary CTA scrolls to the enquiry section. The final CTA opens an email
-draft to the Support address shown on the reference page. It is not a registration
-form or payment link. No messages are sent by the site.
+The primary CTA scrolls to the two date/location columns. There is no enquiry button, registration form or checkout. Sydney is listed for 22 and 23 May 2027; Gold Coast or Brisbane for 28 and 29 August 2027. Both venues and the August city remain unconfirmed, as in the shared Granola meeting notes.
 
-Dates, venue details, pricing, discounts, registration and payment URLs are not in
-the attached manuscript and have not been added. Confirm them before introducing
-ticket sales. The supplied manuscript takes priority over earlier meeting notes
+Dates and locations were added from the shared Granola notes at Caelan's request. The notes do not explicitly repeat the event year; 2027 follows from their upcoming-year context. Venue details, pricing, discounts, registration and payment URLs have not been added. Confirm them before introducing ticket sales. The supplied manuscript takes priority over earlier meeting notes
 where the curriculum differs.
 
 After approval, configure GitHub Pages for the repository and set its custom

@@ -1,3 +1,4 @@
+@font-face{font-family:'League Spartan';src:url('assets/league-spartan-bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
 /* Reference: jane-anderson.com.au/piab-2. Brand: Inter / Work Sans, monochrome. */
 @font-face{font-family:Inter;src:url('assets/inter-latin.woff') format('woff');font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:Inter;src:url('assets/inter-medium.woff') format('woff');font-style:normal;font-weight:500;font-display:swap}
@@ -16,7 +17,7 @@ img{display:block;max-width:100%;height:auto}
 .piab-logo{width:440px;max-width:100%;height:auto}
 .hero{padding:40px 0 0}
 .eyebrow{font-size:13px;line-height:1.6;letter-spacing:.13em;text-transform:uppercase;font-weight:500;margin:0 0 24px}
-h1,h2,h3,.hero-promise{font-family:Inter,'Helvetica Neue',sans-serif;font-weight:500;letter-spacing:-.045em;line-height:1.12}
+h1,h2,h3,h4,.hero-promise{font-family:'League Spartan',sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.05}
 h1{font-size:clamp(42px,5vw,68px);margin:0 0 30px;max-width:1050px}
 .hero-promise{font-size:clamp(30px,3.2vw,44px);margin:0 0 38px}
 .hero-intro{max-width:1000px}
@@ -35,12 +36,17 @@ h2{font-size:clamp(30px,3.2vw,42px);margin:0 0 24px}
 .introduction h2{margin:0}
 .introduction p{font-size:21px;max-width:510px;margin:0}
 .day-section{padding:90px 0}
-.day-art{display:block;width:100%;height:auto;margin:0 0 44px}
+.day-intro{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:64px;margin-bottom:40px}
+.day-art{display:block;width:100%;height:auto;margin:0}
+.day-heading{margin-bottom:22px}
+.day-heading h2{margin-bottom:18px}
+.day-overview .day-subtitle{font-size:22px;margin:0 0 22px}
+.day-overview .takeaway{font-size:17px;line-height:1.6;padding-left:18px}
 .day-heading{align-items:end;margin-bottom:36px}
 .day-heading h2{margin:0}
 .day-marker{display:inline-block;border:1px solid var(--gold);padding:3px 8px;margin-right:12px;letter-spacing:0}
 .day-subtitle{font-size:24px;line-height:1.4;max-width:360px;margin:0 0 4px}
-.outcomes{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;list-style:none;padding:0;margin:0 0 44px}
+.outcomes{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;list-style:none;padding:0;margin:0}
 .outcomes li{border-top:1px solid var(--line);padding:22px 0 22px 32px;position:relative}
 .outcomes li:before{content:'✓';position:absolute;left:0;top:22px;font-size:18px}
 .takeaway{max-width:850px;border-left:3px solid var(--gold);padding-left:24px;margin:0;font-size:20px}
@@ -92,3 +98,18 @@ footer{background:var(--pale);padding:32px 0;font-size:14px}
 }
 @media(max-width:360px){.portrait-grid{grid-template-columns:1fr}.button{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
+
+.dates-label{font-size:26px;margin:46px 0 24px}
+.event-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.event{border-top:1px solid var(--line);padding-top:28px}
+.event h4{font-size:32px;margin:0 0 16px}
+.event-date{font-size:23px;margin:0 0 12px}
+.event-status{font-size:16px;margin:0}
+@media(max-width:760px){
+ .day-intro{grid-template-columns:1fr;gap:30px;margin-bottom:30px}
+ .day-intro .day-art{margin:0}
+ .day-heading{margin-bottom:22px}
+ .day-overview .takeaway{font-size:17px}
+ .event-grid{grid-template-columns:1fr;gap:32px}
+ .event h4{font-size:30px}
+}
